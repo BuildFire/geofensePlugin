@@ -129,6 +129,15 @@
                 return ( !isNaN(number) && (number >= min) && (number <= max) );
             }
 
+            /**
+             * The key for the REST geocoder: `googleMapKeyV2` if it has a value, otherwise the plugin's own key.
+             * @returns {string}
+             */
+            function getGeocodingKey() {
+                var choice = bfGoogleMaps.getGoogleMapsKey();
+                return choice.path === bfGoogleMaps.MAPS_PATHS.NEW ? choice.key : GOOGLE_KEYS.API_KEY;
+            }
+
             return {
                 validLongLats: function (longLats) {
                     var deferred = $q.defer()
@@ -137,7 +146,7 @@
                         , valid = (inRange(-90, latitude, 90) && inRange(-180, longitude, 180));
 
                     if (valid) {
-                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?latlng=" + latitude + "," + longitude + "&key=" + GOOGLE_KEYS.API_KEY)
+                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?latlng=" + latitude + "," + longitude + "&key=" + getGeocodingKey())
                             .then(function (response) {
                                 // this callback will be called asynchronously
                                 // when the response is available

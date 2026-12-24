@@ -7,6 +7,7 @@
             function ($scope, $timeout, Utils, COLLECTIONS, DB, Modals, DEFAULT_DATA, Buildfire) {
                 var ContentHome = this;
                 ContentHome.updatingData = false;
+                ContentHome.isMapsKeyMissing = !bfGoogleMaps.getGoogleMapsKey().key;
                 var _skip, _limit, searchOptions, tmrDelayForItem, GeoActions, GeoInfo, updating;
 
                 /**
@@ -250,6 +251,13 @@
                             lat: ''
                         };
                     }
+                };
+
+                /**
+                 * ContentHome.openIntegrations opens the control panel's page where the app's API keys are set
+                 */
+                ContentHome.openIntegrations = function () {
+                    Buildfire.navigation.openWindow('/#/integrations?tabName=apiKeys', '_self');
                 };
 
                 /**
