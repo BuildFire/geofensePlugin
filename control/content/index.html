@@ -15,6 +15,10 @@
     <script src="../../../../scripts/angular/ui-bootstrap.min.js"></script>
 
 
+    <script src="assets/js/googleMaps/key.js"></script>
+    <script src="assets/js/googleMaps/language.js"></script>
+    <script src="assets/js/googleMaps/pacStyles.js"></script>
+    <script src="assets/js/googleMaps/placesAutocomplete.js"></script>
     <script src="enums.js"></script>
     <script src="services.js"></script>
     <script src="app.js"></script>
@@ -119,6 +123,10 @@
                        ng-enter="ContentHome.setCoordinates()"
                        ng-paste="ContentHome.locationAutocompletePaste()"
                        ng-change="ContentHome.clearData()">
+                <p class="info-note margin-top-ten margin-bottom-zero" ng-if="ContentHome.isMapsKeyMissing" ng-cloak>
+                    Address search and the map need a Google Maps API key.
+                    Add one in <a href="" ng-click="ContentHome.openIntegrations()">Integrations</a>.
+                </p>
             </div>
         </div>
         <hr class="none" ng-show="ContentHome.validCopyAddressFailure || ContentHome.validCoordinatesFailure">

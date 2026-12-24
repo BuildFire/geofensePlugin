@@ -48,10 +48,9 @@
       .service('ScriptLoaderService', ['$q', function ($q) {
           this.loadScript = function () {
 
-              const {apiKeys} = buildfire.getContext();
-              const {googleMapKey} = apiKeys;
+              const {key} = bfGoogleMaps.getGoogleMapsKey();
 
-              const url = `https://maps.googleapis.com/maps/api/js?key=${googleMapKey}&v=3.exp&libraries=places`;
+              const url = `https://maps.googleapis.com/maps/api/js?key=${key}&v=3.exp&libraries=places`;
 
               const deferred = $q.defer();
 
